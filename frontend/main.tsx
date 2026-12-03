@@ -40,7 +40,7 @@ function App() {
       const { answer }: ChatResponse = await response.json();
       setMessages((previous) => [
         ...previous,
-        { role: "내비서", text: answer },
+        { role: "Personal Assistant", text: answer },
       ]);
     } catch {
       setMessages((previous) => [
@@ -83,13 +83,13 @@ function App() {
             <div>{message.text}</div>
           </article>
         ))}
-        {sending && <p>내비서가 답변을 준비하고 있습니다.</p>}
+        {sending && <p>Personal Assistant가 답변을 준비하고 있습니다.</p>}
       </section>
       <form onSubmit={sendQuestion} style={{ display: "flex", alignItems: "center", gap: 8, paddingBlock: 8 }}>
         <label htmlFor="question">질문</label>
         <input
           id="question"
-          placeholder="한국 수도는 어디야?"
+          placeholder="질문을 입력하세요"
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
           required

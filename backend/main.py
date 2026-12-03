@@ -32,6 +32,18 @@ CAPITALS = {
     "이집트": "카이로",
 }
 
+PLANETS = {
+    "수성": "첫 번째",
+    "금성": "두 번째",
+    "지구": "세 번째",
+    "화성": "네 번째",
+    "목성": "다섯 번째",
+    "토성": "여섯 번째",
+    "천왕성": "일곱 번째",
+    "해왕성": "여덟 번째",
+}
+
+
 # '한국 수도는 어디야?'와 같은 짧은 질문 형식만 받습니다.
 CAPITAL_QUESTION = re.compile(
     r"(대한민국|한국|미국|일본|중국|탄자니아|프랑스|영국|독일|이탈리아|스페인|캐나다|호주|브라질|이집트)(?:\s*의)?\s*수도"
@@ -39,6 +51,11 @@ CAPITAL_QUESTION = re.compile(
     r"뭐(?:야|예요|죠)?|알려\s*줘)?\s*[?!.]*"
 )
 
+# '지구는 몇번째 행성이야'
+PLANET_QUESTION = re.compile(
+    r"(수성|금성|지구|화성|목성|토성|천왕성|해왕성)\s*(?:는|은\s*)?몇\s*번째\s*행성"
+    r"(?:이야|이에요|인가요)?\s*[?!.]*"
+)
 
 class Question(BaseModel):
     question: str
@@ -46,9 +63,16 @@ class Question(BaseModel):
 
 @app.post("/chat")
 def chat(data: Question):
+
     match = CAPITAL_QUESTION.fullmatch(data.question.strip())
     if match:
         country = match.group(1)
         return {"answer": f"{CAPITALS[country]}입니다."}
+
+
+    match = PLANET_QUESTION.fullmatch(data.question.strip())
+    if match:
+        planet = match.group(1)
+        return {"answer": f" 태양계에서 {PLANETS[planet]} 행성이에요."}
 
     return {"answer": "해당 정보가 없습니다."}
