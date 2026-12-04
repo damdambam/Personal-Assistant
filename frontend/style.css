@@ -1,0 +1,129 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f3f3f3;
+  color: #171717;
+  font-family: system-ui, sans-serif;
+}
+
+button, input { font: inherit; }
+
+button {
+  padding: 10px 16px;
+  border: 1px solid #171717;
+  border-radius: 8px;
+  background: #171717;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.55; cursor: default; }
+
+input {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #888;
+  border-radius: 8px;
+  background: #fff;
+  color: #171717;
+}
+
+:focus-visible { outline: 2px solid #171717; outline-offset: 3px; }
+
+.login-screen {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.login-card {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 380px);
+  padding: 28px;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px #0000000d;
+}
+
+h1 { margin: 0; font-size: 1.5rem; }
+.login-card p { margin: 0 0 8px; color: #525252; }
+.login-card label { font-weight: 600; }
+.login-card button { margin-top: 8px; }
+
+.chat {
+  height: 100dvh;
+  max-width: 760px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #fff;
+}
+
+.chat header, .chat form { padding: 16px; }
+
+.chat header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: #525252;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.account button {
+  border-color: #888;
+  background: #fff;
+  color: #171717;
+}
+
+.chat header [role="alert"] { width: 100%; margin: 0; }
+
+.chat section {
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  padding: 4px 16px;
+}
+
+.chat article {
+  width: fit-content;
+  max-width: 85%;
+  margin-block: 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #eee;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.chat .question {
+  margin-left: auto;
+  background: #171717;
+  color: #fff;
+}
+
+.chat article strong { display: block; font-size: 0.875rem; }
+.chat section p { color: #525252; }
+
+.chat form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #ddd;
+}
+
+.chat input { flex: 1; }
